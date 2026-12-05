@@ -141,6 +141,9 @@ require_once 'includes/header.php';
                     </ul>
                     <div class="d-flex flex-wrap gap-2 mt-4">
                         <a class="btn btn-primary" href="app.php">Explore the app</a>
+                        <a class="btn btn-outline-primary"
+                           href="https://github.com/khan11803/mywebsite/tree/main/mywebsite"
+                           target="_blank" rel="noopener noreferrer">View source</a>
                     </div>
                     <p class="small text-muted mt-3 mb-0">
                         The account demo requires PHP and MySQL; see the project README to run it locally.
