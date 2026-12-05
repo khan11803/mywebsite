@@ -29,6 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (strlen($password) < 12) {
         $errors[] = 'Password must be at least 12 characters long.';
+    } elseif (strlen($password) > 72) {
+        $errors[] = 'Password must not exceed 72 bytes.';
     }
     if ($password !== $confirm) {
         $errors[] = 'Passwords do not match.';
@@ -98,8 +100,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" class="form-control" id="password" name="password"
-                       placeholder="At least 12 characters" required minlength="12">
-                <div class="invalid-feedback">Password must be at least 12 characters.</div>
+                       placeholder="12 to 72 bytes" required minlength="12" maxlength="72">
+                <div class="invalid-feedback">Use a password between 12 and 72 bytes.</div>
             </div>
             <div class="mb-3">
                 <label for="confirm_password" class="form-label">Confirm password</label>

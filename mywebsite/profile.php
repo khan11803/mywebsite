@@ -53,6 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors && $new_pw !== '') {
             if (strlen($new_pw) < 12) {
                 $errors[] = 'New password must be at least 12 characters long.';
+            } elseif (strlen($new_pw) > 72) {
+                $errors[] = 'New password must not exceed 72 bytes.';
             } elseif ($new_pw !== $confirm) {
                 $errors[] = 'New passwords do not match.';
             } else {
@@ -183,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="mb-3">
                         <label for="new_password" class="form-label">New password <span class="text-muted">(leave blank to keep the current one)</span></label>
                         <input type="password" class="form-control" id="password" name="new_password"
-                               placeholder="New password (min. 12 characters)" minlength="12">
+                               placeholder="12 to 72 bytes" minlength="12" maxlength="72">
                     </div>
                     <div class="mb-3">
                         <label for="confirm_password" class="form-label">Confirm new password</label>

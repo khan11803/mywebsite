@@ -61,9 +61,12 @@ mywebsite/
 ## Account demo details
 
 - Passwords are hashed with PHP's `password_hash()` and checked with
-  `password_verify()`. New passwords must be at least 12 characters.
+  `password_verify()`. New passwords must be 12-72 bytes to avoid bcrypt
+  truncation.
 - Database queries use prepared statements; forms validate on the server and
   use CSRF tokens.
+- Session cookies are HttpOnly and SameSite=Lax, and use the Secure flag on
+  HTTPS requests.
 - The dashboard only shows the signed-in user's own account details.
 - There is no seeded demo account. Create a test account in your local
   development database.
